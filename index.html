@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas lunch menu</title>
+<meta name="claude:search" content="A view-only Christmas Eve menu for phones. Guests choose antipasti, mains, sides or desserts and read the dishes. Festive green and white design with a candy stripe.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7faf8;--ink:#123b2c;--soft:#4d665c;--red:#b3202e;--line:#c9dbd1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a20;--ink:#eef6f1;--soft:#a9c3b7;--red:#ff8b8f;--line:#2c5243}}
+:root[data-theme="dark"]{--bg:#0f2a20;--ink:#eef6f1;--soft:#a9c3b7;--red:#ff8b8f;--line:#2c5243}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.55 Figtree,system-ui,sans-serif}
+.stripe{height:12px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,transparent 14px 28px)}
+main{max-width:30rem;margin:0 auto;padding:2.5rem 1.5rem 3rem}
+h1,h2,h3,nav a{font-family:Fraunces,Georgia,serif}
+h1{font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.02;margin:0 0 2rem;text-align:center}
+h2{font-size:2.3rem;margin:1.25rem 0 1rem;color:var(--red)}
+h3{font-size:1.35rem;margin:0;font-weight:500}
+nav a{display:block;text-align:center;font-size:1.7rem;font-weight:500;color:var(--ink);text-decoration:none;padding:1.1rem;border-top:1px solid var(--line)}
+nav a:last-child{border-bottom:1px solid var(--line)}
+h1 small{display:block;font-size:1.35rem;font-weight:500;margin-top:.75rem}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.back{color:var(--soft);font-weight:600}
+ul{list-style:none;padding:0;margin:0}
+li{padding:1.1rem 0;border-top:1px solid var(--line)}
+p{margin:.25rem 0 0;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<main id="app"></main>
+<script>
+/* EDIT THE MENU HERE
+   Add a dish:    { name: "Pavlova", desc: "With berries" },
+   Remove a dish: delete its line.
+   desc can be left as "". */
+const MENU = {
+  antipasti: { title: "Antipasti", items: [
+    { name: "Crustaceans", desc: "Locally sourced Tiger Prawns evicted from the comfort of their seagrass beds in the coastal waters of Victoria at the tender age of 10 months, immersed in boiling water, chilled and charmingly arranged for your gustatory pleasure on a share platter" },
+    { name: "Cheese Board", desc: "A selection of delicately sliced cheeses carefully arranged to engage the eye as well as the palate" },
+  ]},
+  mains: { title: "Mains", items: [
+    { name: "Ham", desc: "The upper leg of a swine raised with love in a picturesque pig stye on the Loddon Valley, trimmed and brined to perfection and gently baked with a honey glaze" },
+    { name: "Chicken", desc: "Six agile home nested birds fattened with greens and their own intuition, deceptively caught, plucked and roasted to arouse the taste buds" },
+    { name: "Turkey", desc: "Two muscular specimens reared on the Yucatan Peninsula, primed on retreat with a selection of grains and fruits, plucked with great care and concern prior to extraction of the fleshy wattle et al and lovingly roasted for your culinary delight" },
+  ]},
+  sides: { title: "Sides", items: [
+    { name: "Vegetables", desc: "A selection of vegetables grown in the field irrigated by the tears and despair of the dispossessed farmer with all hope and dreams lost to the global march for sustainable wealth creation." },
+    { name: "Roasted Carrots", desc: "Carrots grown on a fertile Toolangi hillside and irritated by a sticky lemon and sage emulsion" },
+    { name: "Roast Potatoes", desc: "Cattani grown potatoes washed, peeled and roasted" },
+    { name: "Green Beans", desc: "Green beans plucked from a vine in the East Gippsland hinterland, boiled and served with slithered almonds and a fragrant dressing" },
+    { name: "Borlotti Bean Salad", desc: "Borlotti Bean salad prepared in the method of La Nonna and rested in an elegantly constructed vinaigrette" },
+    { name: "Green Salad", desc: "A selection of green leaves picked with the callous ridden fingers of the farmer and rested artfully on the plate" },
+    { name: "Wombok Salad", desc: "A super fresh Asian inspired wombok salad packed with crunch and cabbage" },
+    { name: "Potato Salad", desc: "Potato salad prepared relentlessly to obtain a competitive advantage from La Nonno and tossed with finely sliced parsley, virgin olive oil and salt to the taste" },
+  ]},
+  desserts: { title: "Desserts", items: [
+    { name: "Tiramisu", desc: "A modern Tiramisu à la Silver Spoon, containing Savoiardi biscuits, mascarpone cream, the juice of the coffee bean, and disseminated flakes of the Cadbury Flake" },
+    { name: "Pavlova", desc: "A meringue nest made from the whites of dove eggs briskly whisked with an abundance of sugar, topped with Chantilly cream and decorated with fruits of the forest" },
+    { name: "Chocolate Ripple Cake", desc: "This modern take on the ubiquitous chocolate ripple cake arranges a selection of chocolate biscuits in a domino formation that are mortared with the lightly beaten cream of a Devondale cow" },
+    { name: "Ice Cream Cake", desc: "Cream, hand-cranked at the quaint Bayswater ice creamery, and fashioned into a delightfully decorative and alluring Christmas cake" },
+  ]},
+};
+
+const app = document.getElementById("app");
+function el(tag, text, parent){
+  const e = document.createElement(tag);
+  if(text) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+function show(){
+  const key = location.hash.slice(1);
+  const section = Object.hasOwn(MENU, key) ? MENU[key] : null;
+  app.textContent = "";
+  if(!section){
+    el("h1", "Christmas Eve Menu", app).appendChild(document.createElement("small")).textContent = "(24 December 2026)";
+    const nav = el("nav", "", app);
+    for(const k in MENU) el("a", MENU[k].title, nav).href = "#" + k;
+  } else {
+    const back = el("a", "Back to menu", app);
+    back.href = "#home"; back.className = "back";
+    el("h2", section.title, app);
+    if(!section.items.length) el("p", "Dishes coming soon.", app);
+    const ul = el("ul", "", app);
+    for(const item of [...section.items].sort((a,b) => a.name.localeCompare(b.name))){
+      const li = el("li", "", ul);
+      el("h3", item.name, li);
+      if(item.desc) el("p", item.desc, li);
+    }
+  }
+  scrollTo(0,0);
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
